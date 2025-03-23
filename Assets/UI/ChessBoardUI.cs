@@ -2,12 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using static PieceTypeUtils;
 
 public class ChessBoardUI : MonoBehaviour
 {
 
     public Material ChessBoardMaterial;
     public ChessBoard Board;
+    public BoardV2 BoardV2;
     public PromotionUI PromoUI;
     public ulong HighlightedMask = 0;
     public ulong MoveMask = 0;
@@ -21,6 +23,7 @@ public class ChessBoardUI : MonoBehaviour
     void Start()
     {
         Board = new ChessBoard();
+        BoardV2 = BoardV2.StartingPosition();
     }
 
     void Update()
@@ -34,7 +37,8 @@ public class ChessBoardUI : MonoBehaviour
 
         ChessBoardMaterial.SetFloatArray("_HighlightedSquares", highlightedSquares);
         ChessBoardMaterial.SetFloatArray("_LegalMoves", legalMoves);
-        ChessBoardMaterial.SetFloatArray("_PiecePositions", GetPiecePositions());
+        //ChessBoardMaterial.SetFloatArray("_PiecePositions", GetPiecePositions());
+        ChessBoardMaterial.SetFloatArray("_PiecePositions", GetPiecePositionsV2());
     }
 
     public void OnClick(BaseEventData evt)
@@ -112,6 +116,43 @@ public class ChessBoardUI : MonoBehaviour
             }
         }
 
+        return piecePositions;
+    }
+
+    public float[] GetPiecePositionsV2()
+    {
+        float[] piecePositions = new float[64];
+        for(int i = 0; i < 64; i++)
+        {
+            int piece = BoardV2.squares[i];
+
+            switch(GetPieceType(piece))
+            {
+                case 0:
+                    piecePositions[i] = -1;
+                    break;
+                case (int)PieceType.WhiteKing:
+                    piecePositions[i] = 0;
+                    break;
+                case (int)PieceType.WhiteQueen:
+                    piecePositions[i] = 1;
+                    break;
+                case (int)PieceType.WhiteBishop:
+                    piecePositions[i] = 2;
+                    break;
+                case (int)PieceType.WhiteKnight:
+                    piecePositions[i] = 3;
+                    break;  
+                case (int)PieceType.WhiteRook:
+                    piecePositions[i] = 4;
+                    break;
+                case (int)PieceType.WhitePawn:
+                    piecePositions[i] = 5;
+                    break;
+                    
+            }
+            piecePositions[i] += GetPieceColor(piece) * 6;
+        }
         return piecePositions;
     }
 

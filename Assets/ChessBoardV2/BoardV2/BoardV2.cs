@@ -7,17 +7,20 @@ public class BoardV2
 {
     public int ColorToPlay = 0;
 
-    public readonly ulong[] OccupancyMasks;
-    public ulong[] OrthogonalSliders;
-    public ulong[] DiagonalSliders;
+    public readonly ulong[] OccupancyMasks = new ulong[12];
+    public ulong[] OrthogonalSliders = new ulong[2];
+    public ulong[] DiagonalSliders = new ulong[2];
 
     public int[] squares = new int[64];
 
-    public BoardV2()
-    {
-        OccupancyMasks = new ulong[12];
-        OrthogonalSliders = new ulong[2];
-        DiagonalSliders = new ulong[2];
+    public GameState GameState;
+
+    public BoardV2(){
+        GameState = new GameState();
+    }
+
+    public static BoardV2 StartingPosition(){
+        return FEN.FromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
     }
 
     public void SetPiece(int square, int piece){

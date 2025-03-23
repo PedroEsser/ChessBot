@@ -13,6 +13,7 @@ public class PieceTypeUtils
     }
 
     public static int[] pieceToIndex = new int[32];
+    public static int[] indexToPiece = new int[13];
 
     static PieceTypeUtils(){
         
@@ -29,10 +30,30 @@ public class PieceTypeUtils
         pieceToIndex[(int)PieceType.BlackBishop] = 9;
         pieceToIndex[(int)PieceType.BlackRook] = 10;
         pieceToIndex[(int)PieceType.BlackQueen] = 11;
+
+        
+        indexToPiece[0] = (int)PieceType.WhiteKing;
+        indexToPiece[1] = (int)PieceType.WhitePawn;
+        indexToPiece[2] = (int)PieceType.WhiteKnight;
+        indexToPiece[3] = (int)PieceType.WhiteBishop;
+        indexToPiece[4] = (int)PieceType.WhiteRook;
+        indexToPiece[5] = (int)PieceType.WhiteQueen;
+
+        indexToPiece[6] = (int)PieceType.BlackKing;
+        indexToPiece[7] = (int)PieceType.BlackPawn;
+        indexToPiece[8] = (int)PieceType.BlackKnight;
+        indexToPiece[9] = (int)PieceType.BlackBishop;
+        indexToPiece[10] = (int)PieceType.BlackRook;
+        indexToPiece[11] = (int)PieceType.BlackQueen;
+        
     }
 
     public static int GetPieceIndex(int piece){
         return pieceToIndex[piece];
+    }
+
+    public static int GetPieceTypeFromIndex(int index){
+        return indexToPiece[index];
     }
 
     public static int GetPieceColor(int piece){
