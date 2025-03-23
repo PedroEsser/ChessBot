@@ -56,7 +56,6 @@ public static class ChessBoardUtils
                 for (int i = 0; i < dy; i++)
                     padding = ShiftUp(padding);
             }
-            //Debug.Log("dx: " + dx + ", dy: " + dy + ", padding: " + padding.ToString("x"));
             return padding;
         }
 

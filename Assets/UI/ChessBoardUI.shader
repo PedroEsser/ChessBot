@@ -69,7 +69,7 @@ Shader "Hidden/ChessBoardUI"
                     col = _DarkColor;
 
                 if (highlighted || (legalMove && length(pos - .5) < .3))
-                    col = .4 * col + .3;
+                    col = .4 * col + .4;
 
                 return col;
             }

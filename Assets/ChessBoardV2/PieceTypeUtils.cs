@@ -1,0 +1,68 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PieceTypeUtils
+{
+    public enum PieceType : int
+    {
+        Empty = 0b00000,
+        WhiteKing = 0b00001, WhitePawn = 0b00010, WhiteKnight = 0b00011, WhiteBishop = 0b00100, WhiteRook = 0b01000, WhiteQueen = 0b01100,
+        BlackKing = 0b10001, BlackPawn = 0b10010, BlackKnight = 0b10011, BlackBishop = 0b10100, BlackRook = 0b11000, BlackQueen = 0b11100,
+
+    }
+
+    public static int[] pieceToIndex = new int[32];
+
+    static PieceTypeUtils(){
+        
+        pieceToIndex[(int)PieceType.WhiteKing] = 0;
+        pieceToIndex[(int)PieceType.WhitePawn] = 1;
+        pieceToIndex[(int)PieceType.WhiteKnight] = 2;
+        pieceToIndex[(int)PieceType.WhiteBishop] = 3;
+        pieceToIndex[(int)PieceType.WhiteRook] = 4;
+        pieceToIndex[(int)PieceType.WhiteQueen] = 5;
+
+        pieceToIndex[(int)PieceType.BlackKing] = 6;
+        pieceToIndex[(int)PieceType.BlackPawn] = 7;
+        pieceToIndex[(int)PieceType.BlackKnight] = 8;
+        pieceToIndex[(int)PieceType.BlackBishop] = 9;
+        pieceToIndex[(int)PieceType.BlackRook] = 10;
+        pieceToIndex[(int)PieceType.BlackQueen] = 11;
+    }
+
+    public static int GetPieceIndex(int piece){
+        return pieceToIndex[piece];
+    }
+
+    public static int GetPieceColor(int piece){
+        return piece >> 4;
+    }
+
+    public static int SetColor(int piece, int color){
+        return piece | (color << 4);
+    }
+
+    public static bool IsWhite(int piece)
+    {
+        return (piece & 0b10000) == 0;
+    }
+    
+    public static bool IsSlidingPiece(int piece){
+        return (piece & 0b1100) == 0;
+    }
+
+    public static bool IsOrthogonalSlider(int piece){
+        return (piece & 0b1000) == 0;
+    }
+
+    public static bool IsDiagonalSlider(int piece){
+        return (piece & 0b100) == 0;
+    }
+    
+    public static int GetPieceType(int piece){
+        return piece & 0b1111;
+    }
+    
+
+}

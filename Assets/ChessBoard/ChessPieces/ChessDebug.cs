@@ -26,17 +26,11 @@ public class ChessDebug : MonoBehaviour
         UI.HighlightedMask = UI.Board.Position.OccupancyMasks[index];
         text.text = "Highlighting " + ChessPieceLogic.ChessPieces[index].Name;
     }
-    
-    public void WhiteCLicked()
+
+
+
+    public void MagicCLicked()
     {
-        UI.HighlightedMask = UI.Board.WhiteMask;
-        text.text = "Highlighting White";
-    }
-    
-    public void BlackCLicked()
-    {
-        UI.HighlightedMask = UI.Board.BlackMask;
-        text.text = "Highlighting Black";
     }
 
 }

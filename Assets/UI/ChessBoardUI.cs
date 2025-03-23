@@ -63,7 +63,7 @@ public class ChessBoardUI : MonoBehaviour
         if (PromoUI.IsOpen)
             PromoUI.CloseUI();
 
-        if(MoveMask != 0)
+        /*if(MoveMask != 0)
         {
             MoveMask = 0;
             foreach (ChessMove move in Board.GetLegalMovesAt(SelectedPieceIndex))
@@ -79,14 +79,19 @@ public class ChessBoardUI : MonoBehaviour
                     return;
                 }
             }
-        }
+        }*/
 
-        int piece = Board.Position.GetPieceAt(index);
-        if((Board.Position.WhitesTurn && piece < 6) || (!Board.Position.WhitesTurn && piece > 5))
+        ulong attackMask = PreComputedMoves.GetKingMoves(index);
+        MoveMask = attackMask;
+
+        //int piece = Board.Position.GetPieceAt(index);
+        //MoveMask = Magic.ManualRookAttackMask(index, Board.AllMask);
+        /*
+        if ((Board.Position.WhitesTurn && piece < 6) || (!Board.Position.WhitesTurn && piece > 5))
         {
             SelectedPieceIndex = index;
             MoveMask = Board.GetMoveMaskAt(index);
-        }
+        }*/
     }
 
     public float[] GetPiecePositions()
@@ -125,7 +130,7 @@ public class ChessBoardUI : MonoBehaviour
     public void DoMove(ChessMove move)
     {
         Board.DoMove(move);
-        StartCoroutine("BotPlay");
+        //StartCoroutine("BotPlay");
     }
 
 }
