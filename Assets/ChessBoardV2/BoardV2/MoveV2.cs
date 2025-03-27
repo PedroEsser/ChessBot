@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MoveV2 : MonoBehaviour
+public class MoveV2
 {
 
     public const ushort PROMOTION_FLAG = 0x8000;

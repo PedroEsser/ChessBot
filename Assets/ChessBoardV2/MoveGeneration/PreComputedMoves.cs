@@ -9,9 +9,11 @@ public class PreComputedMoves
 
     public static ulong[] KnightMoveMasks = new ulong[64];
     public static ulong[] KingMoveMasks = new ulong[64];
+    public static ulong[][] PawnMoveMasks = new ulong[2][];
 
     public static readonly MaskMove[] KnightMoves;
     public static readonly MaskMove[] KingMoves;
+    public static readonly MaskMove[][] PawnMoves;
     static PreComputedMoves()
     {
         KnightMoves = new MaskMove[8];
@@ -34,6 +36,19 @@ public class PreComputedMoves
         KingMoves[6] = new MaskMove(-1, 1);
         KingMoves[7] = new MaskMove(-1, -1);
 
+        PawnMoves = new MaskMove[2][];
+        PawnMoves[0] = new MaskMove[3];
+        PawnMoves[1] = new MaskMove[3];
+        PawnMoves[0][0] = new MaskMove(1, 1);
+        PawnMoves[0][1] = new MaskMove(0, 1);
+        PawnMoves[0][2] = new MaskMove(-1, 1);
+        PawnMoves[1][0] = new MaskMove(-1, -1);
+        PawnMoves[1][1] = new MaskMove(0, -1);
+        PawnMoves[1][2] = new MaskMove(1, -1);
+
+        PawnMoveMasks[0] = new ulong[64];
+        PawnMoveMasks[1] = new ulong[64];
+
         GenerateMoveMasks();
     }
 
@@ -51,6 +66,18 @@ public class PreComputedMoves
             {
                 KingMoveMasks[i] |= move.MovedMask(seed);
             }
+
+            foreach (MaskMove move in PawnMoves[0])
+            {
+                PawnMoveMasks[0][i] |= move.MovedMask(seed);
+            }
+
+
+            foreach (MaskMove move in PawnMoves[1])
+            {
+                PawnMoveMasks[1][i] |= move.MovedMask(seed);
+            }
+            
         }
     }
 
@@ -60,5 +87,11 @@ public class PreComputedMoves
     public static ulong GetQueenMoves(int position, ulong occupancy) { return RookMoves(position, occupancy) | BishopMoves(position, occupancy); }
     public static ulong GetKnightMoves(int position) { return KnightMoveMasks[position]; }
     public static ulong GetKingMoves(int position) { return KingMoveMasks[position]; }
+    public static ulong GetPawnMoves(int position, BoardV2 board) { 
+        
+
+
+        return PawnMoveMasks[board.ColorToPlay][position];
+    }
 
 }

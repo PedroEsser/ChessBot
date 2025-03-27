@@ -67,35 +67,41 @@ public class ChessBoardUI : MonoBehaviour
         if (PromoUI.IsOpen)
             PromoUI.CloseUI();
 
-        /*if(MoveMask != 0)
-        {
+        if((MoveMask & ((ulong)1 << index)) != 0){
+            BoardV2.DoMove(new MoveV2(SelectedPieceIndex, index));
             MoveMask = 0;
-            foreach (ChessMove move in Board.GetLegalMovesAt(SelectedPieceIndex))
-            {
-                if(move.EndSquare == index)
-                {
-                    if (move.IsPromotion)
-                    {
-                        PromoUI.OpenUI(move);
-                        return;
-                    }
-                    DoMove(move);
-                    return;
-                }
-            }
-        }*/
+            SelectedPieceIndex = -1;
+            return;
+        }
 
-        ulong attackMask = PreComputedMoves.GetKingMoves(index);
-        MoveMask = attackMask;
+        if(BoardV2.squares[index] == 0){
+            MoveMask = 0;
+            SelectedPieceIndex = -1;
+            return;
+        }
 
-        //int piece = Board.Position.GetPieceAt(index);
-        //MoveMask = Magic.ManualRookAttackMask(index, Board.AllMask);
-        /*
-        if ((Board.Position.WhitesTurn && piece < 6) || (!Board.Position.WhitesTurn && piece > 5))
-        {
+        if(BoardV2.squares[index] != 0 && GetPieceColor(BoardV2.squares[index]) == BoardV2.ColorToPlay){
+            MoveMask = BoardV2.GetAttackMask(index);
             SelectedPieceIndex = index;
-            MoveMask = Board.GetMoveMaskAt(index);
-        }*/
+        }
+    }
+
+    public void Undo()
+    {
+        Board.UndoMove();
+    }
+
+    public IEnumerator BotPlay()
+    {
+        yield return new WaitForSeconds(.1f);
+        Board.DoMove(Bot.FindMove(Board));
+        //StartCoroutine("BotPlay");
+    }
+
+    public void DoMove(ChessMove move)
+    {
+        Board.DoMove(move);
+        //StartCoroutine("BotPlay");
     }
 
     public float[] GetPiecePositions()
@@ -124,54 +130,39 @@ public class ChessBoardUI : MonoBehaviour
         float[] piecePositions = new float[64];
         for(int i = 0; i < 64; i++)
         {
-            int piece = BoardV2.squares[i];
-
-            switch(GetPieceType(piece))
-            {
-                case 0:
-                    piecePositions[i] = -1;
-                    break;
-                case (int)PieceType.WhiteKing:
-                    piecePositions[i] = 0;
-                    break;
-                case (int)PieceType.WhiteQueen:
-                    piecePositions[i] = 1;
-                    break;
-                case (int)PieceType.WhiteBishop:
-                    piecePositions[i] = 2;
-                    break;
-                case (int)PieceType.WhiteKnight:
-                    piecePositions[i] = 3;
-                    break;  
-                case (int)PieceType.WhiteRook:
-                    piecePositions[i] = 4;
-                    break;
-                case (int)PieceType.WhitePawn:
-                    piecePositions[i] = 5;
-                    break;
-                    
-            }
-            piecePositions[i] += GetPieceColor(piece) * 6;
+            piecePositions[i] = pieceTypeToUIType(BoardV2.squares[i]);
         }
         return piecePositions;
     }
 
-    public void Undo()
-    {
-        Board.UndoMove();
-    }
 
-    public IEnumerator BotPlay()
+    public int pieceTypeToUIType(int piece)
     {
-        yield return new WaitForSeconds(.1f);
-        Board.DoMove(Bot.FindMove(Board));
-        //StartCoroutine("BotPlay");
+        int uiType;
+        switch(GetPieceType(piece))
+            {
+                case (int)PieceType.WhiteKing:
+                    uiType = 0;
+                    break;
+                case (int)PieceType.WhiteQueen:
+                    uiType = 1;
+                    break;
+                case (int)PieceType.WhiteBishop:
+                    uiType = 2;
+                    break;
+                case (int)PieceType.WhiteKnight:
+                    uiType = 3;
+                    break;  
+                case (int)PieceType.WhiteRook:
+                    uiType = 4;
+                    break;
+                case (int)PieceType.WhitePawn:
+                    uiType = 5;
+                    break;
+                default:
+                    uiType = -1;
+                    break;
+            }
+            return uiType + GetPieceColor(piece) * 6;
     }
-
-    public void DoMove(ChessMove move)
-    {
-        Board.DoMove(move);
-        //StartCoroutine("BotPlay");
-    }
-
 }
