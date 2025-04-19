@@ -49,7 +49,7 @@ public static class FEN
         }
 
         if(enPassant != "-"){
-            board.GameState.EnPassantSquare = GetSquareFromSquareNotation(enPassant);
+            board.GameState.EnPassantMask = (ulong)1 << GetSquareFromSquareNotation(enPassant);
         }
 
         board.GameState.FiftyMoveRule = int.Parse(halfmove);
@@ -61,12 +61,12 @@ public static class FEN
         int color = char.IsUpper(c) ? 0 : 16;
         char piece = char.ToLower(c);
         switch (piece){
-            case 'p': return color | (int)PieceType.WhitePawn;
-            case 'n': return color | (int)PieceType.WhiteKnight;
-            case 'b': return color | (int)PieceType.WhiteBishop;
-            case 'r': return color | (int)PieceType.WhiteRook;
-            case 'q': return color | (int)PieceType.WhiteQueen;
-            case 'k': return color | (int)PieceType.WhiteKing;
+            case 'p': return color | (int)Piece.WhitePawn;
+            case 'n': return color | (int)Piece.WhiteKnight;
+            case 'b': return color | (int)Piece.WhiteBishop;
+            case 'r': return color | (int)Piece.WhiteRook;
+            case 'q': return color | (int)Piece.WhiteQueen;
+            case 'k': return color | (int)Piece.WhiteKing;
             default: return 0;
         }
     }

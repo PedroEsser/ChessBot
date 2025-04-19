@@ -39,6 +39,10 @@ public class ChessBoardUI : MonoBehaviour
         ChessBoardMaterial.SetFloatArray("_LegalMoves", legalMoves);
         //ChessBoardMaterial.SetFloatArray("_PiecePositions", GetPiecePositions());
         ChessBoardMaterial.SetFloatArray("_PiecePositions", GetPiecePositionsV2());
+
+        if(Input.GetKeyDown("b")){
+            BitBenchmark.Benchmark();
+        }
     }
 
     public void OnClick(BaseEventData evt)
@@ -141,22 +145,22 @@ public class ChessBoardUI : MonoBehaviour
         int uiType;
         switch(GetPieceType(piece))
             {
-                case (int)PieceType.WhiteKing:
+                case (int)Piece.WhiteKing:
                     uiType = 0;
                     break;
-                case (int)PieceType.WhiteQueen:
+                case (int)Piece.WhiteQueen:
                     uiType = 1;
                     break;
-                case (int)PieceType.WhiteBishop:
+                case (int)Piece.WhiteBishop:
                     uiType = 2;
                     break;
-                case (int)PieceType.WhiteKnight:
+                case (int)Piece.WhiteKnight:
                     uiType = 3;
                     break;  
-                case (int)PieceType.WhiteRook:
+                case (int)Piece.WhiteRook:
                     uiType = 4;
                     break;
-                case (int)PieceType.WhitePawn:
+                case (int)Piece.WhitePawn:
                     uiType = 5;
                     break;
                 default:

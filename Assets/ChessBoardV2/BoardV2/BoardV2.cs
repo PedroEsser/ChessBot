@@ -80,21 +80,6 @@ public class BoardV2
         ColorOccupancyMasks[color] ^= moveMask;
         FullOccupancyMask ^= moveMask;
     }
-    
-    public void DoMove(MoveV2 move){
-        int start = move.Start;
-        int end = move.End;
-        int promotion = move.Promotion;
-
-        int piece = squares[start];
-
-        if(squares[end] != 0){
-            RemovePiece(end);
-        }
-        MovePiece(start, end);
-
-        ColorToPlay = 1 - ColorToPlay;
-    }
 
     public ulong GetAttackMask(int position){
         int piece = squares[position];
@@ -102,28 +87,57 @@ public class BoardV2
 
         ulong attackMask;
         switch(GetPieceType(piece)){
-            case (int)PieceType.WhiteKing:
-                attackMask = GetKingMoves(position);
+            case (int)PieceType.King:
+                attackMask = GetKingMoves(position, this);
                 break;
-            case (int)PieceType.WhiteQueen:
+            case (int)PieceType.Queen:
                 attackMask = GetQueenMoves(position, FullOccupancyMask);
                 break;
-            case (int)PieceType.WhiteRook:
+            case (int)PieceType.Rook:
                 attackMask = GetRookMoves(position, FullOccupancyMask);
                 break;
-            case (int)PieceType.WhiteBishop:
+            case (int)PieceType.Bishop:
                 attackMask = GetBishopMoves(position, FullOccupancyMask);
                 break;
-            case (int)PieceType.WhiteKnight:
+            case (int)PieceType.Knight:
                 attackMask = GetKnightMoves(position);
                 break;
-            case (int)PieceType.WhitePawn:
+            case (int)PieceType.Pawn:
                 attackMask = GetPawnMoves(position, this);
                 break;
             default:
                 return 0;
         }
         return attackMask & ~ColorOccupancyMasks[ColorToPlay];
+    }
+
+    public void DoMove(MoveV2 move){
+        int start = move.Start;
+        int end = move.End;
+
+        int piece = squares[start];
+        int pieceType = GetPieceType(piece);
+
+        ulong enPassantMask = 0;
+
+        if(pieceType == (int)PieceType.Pawn){
+            int diff = end - start;
+            int pawnShift = 8 - ColorToPlay * 16;
+            if(diff == pawnShift * 2){  //double pawn push
+                enPassantMask = (ulong)1 << ((start + end) / 2);
+            }else if(diff != pawnShift){    //capture
+                RemovePiece(end - pawnShift);
+            }
+        }
+
+        if(squares[end] != 0){  //capture
+            RemovePiece(end);
+        }
+        MovePiece(start, end);
+
+        GameState.EnPassantMask = enPassantMask;
+
+        ColorToPlay = 1 - ColorToPlay;
     }
 
 }

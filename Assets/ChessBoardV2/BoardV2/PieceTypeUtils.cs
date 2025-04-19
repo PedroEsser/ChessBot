@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PieceTypeUtils
 {
-    public enum PieceType : int
+    public enum Piece : int
     {
         Empty = 0b00000,
         WhiteKing = 0b00001, WhitePawn = 0b00010, WhiteKnight = 0b00011, WhiteBishop = 0b00100, WhiteRook = 0b01000, WhiteQueen = 0b01100,
@@ -12,39 +12,49 @@ public class PieceTypeUtils
 
     }
 
+    public enum PieceType : int
+    {
+        King = 0b00001,
+        Pawn = 0b00010,
+        Knight = 0b00011,
+        Bishop = 0b00100,   
+        Rook = 0b01000,
+        Queen = 0b01100,
+    }
+
     public static int[] pieceToIndex = new int[32];
     public static int[] indexToPiece = new int[13];
 
     static PieceTypeUtils(){
         
-        pieceToIndex[(int)PieceType.WhiteKing] = 0;
-        pieceToIndex[(int)PieceType.WhitePawn] = 1;
-        pieceToIndex[(int)PieceType.WhiteKnight] = 2;
-        pieceToIndex[(int)PieceType.WhiteBishop] = 3;
-        pieceToIndex[(int)PieceType.WhiteRook] = 4;
-        pieceToIndex[(int)PieceType.WhiteQueen] = 5;
+        pieceToIndex[(int)Piece.WhiteKing] = 0;
+        pieceToIndex[(int)Piece.WhitePawn] = 1;
+        pieceToIndex[(int)Piece.WhiteKnight] = 2;
+        pieceToIndex[(int)Piece.WhiteBishop] = 3;
+        pieceToIndex[(int)Piece.WhiteRook] = 4;
+        pieceToIndex[(int)Piece.WhiteQueen] = 5;
 
-        pieceToIndex[(int)PieceType.BlackKing] = 6;
-        pieceToIndex[(int)PieceType.BlackPawn] = 7;
-        pieceToIndex[(int)PieceType.BlackKnight] = 8;
-        pieceToIndex[(int)PieceType.BlackBishop] = 9;
-        pieceToIndex[(int)PieceType.BlackRook] = 10;
-        pieceToIndex[(int)PieceType.BlackQueen] = 11;
+        pieceToIndex[(int)Piece.BlackKing] = 6;
+        pieceToIndex[(int)Piece.BlackPawn] = 7;
+        pieceToIndex[(int)Piece.BlackKnight] = 8;
+        pieceToIndex[(int)Piece.BlackBishop] = 9;
+        pieceToIndex[(int)Piece.BlackRook] = 10;
+        pieceToIndex[(int)Piece.BlackQueen] = 11;
 
         
-        indexToPiece[0] = (int)PieceType.WhiteKing;
-        indexToPiece[1] = (int)PieceType.WhitePawn;
-        indexToPiece[2] = (int)PieceType.WhiteKnight;
-        indexToPiece[3] = (int)PieceType.WhiteBishop;
-        indexToPiece[4] = (int)PieceType.WhiteRook;
-        indexToPiece[5] = (int)PieceType.WhiteQueen;
+        indexToPiece[0] = (int)Piece.WhiteKing;
+        indexToPiece[1] = (int)Piece.WhitePawn;
+        indexToPiece[2] = (int)Piece.WhiteKnight;
+        indexToPiece[3] = (int)Piece.WhiteBishop;
+        indexToPiece[4] = (int)Piece.WhiteRook;
+        indexToPiece[5] = (int)Piece.WhiteQueen;
 
-        indexToPiece[6] = (int)PieceType.BlackKing;
-        indexToPiece[7] = (int)PieceType.BlackPawn;
-        indexToPiece[8] = (int)PieceType.BlackKnight;
-        indexToPiece[9] = (int)PieceType.BlackBishop;
-        indexToPiece[10] = (int)PieceType.BlackRook;
-        indexToPiece[11] = (int)PieceType.BlackQueen;
+        indexToPiece[6] = (int)Piece.BlackKing;
+        indexToPiece[7] = (int)Piece.BlackPawn;
+        indexToPiece[8] = (int)Piece.BlackKnight;
+        indexToPiece[9] = (int)Piece.BlackBishop;
+        indexToPiece[10] = (int)Piece.BlackRook;
+        indexToPiece[11] = (int)Piece.BlackQueen;
         
     }
 

@@ -5,7 +5,7 @@ using UnityEngine;
 public class GameState
 {
     
-    public int EnPassantSquare = -1;
+    public ulong EnPassantMask = 0;
     public int CastlingRights = 0;
     public int FiftyMoveRule = 0;
 
@@ -14,10 +14,10 @@ public class GameState
 
     public enum CastleType{
         None = 0b0000,
-        WhiteKingSide = 0b0001,
-        WhiteQueenSide = 0b0010,
-        BlackKingSide = 0b0100,
-        BlackQueenSide = 0b1000,
+        WhiteQueenSide = 0b0001,
+        WhiteKingSide = 0b0010,
+        BlackQueenSide = 0b0100,
+        BlackKingSide = 0b1000,
     }
 
 }
